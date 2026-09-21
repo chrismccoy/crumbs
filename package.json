@@ -1,0 +1,15 @@
+{
+  "name": "crumbs-theme",
+  "version": "1.0.0",
+  "description": "Tailwind CSS build pipeline for the Crumbs WordPress theme.",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./src/crumbs.css -o ./assets/css/theme.css --minify",
+    "watch": "tailwindcss -i ./src/crumbs.css -o ./assets/css/theme.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49"
+  }
+}

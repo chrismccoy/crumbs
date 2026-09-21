@@ -1,0 +1,825 @@
+/* =============================================================================
+ * Crumbs theme 
+ * ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+ * @layer base — site-wide defaults
+ * ========================================================================== */
+@layer base {
+  /**
+   * <html> + <body> — root typography and background.
+   * Sets the default font stack (Geist with system fallbacks), the page
+   * background (paper white), and the default body text color (near-black).
+   * Anything outside .prose inherits these.
+   */
+  html,
+  body {
+    font-family:
+      "Geist",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    background: #fff;
+    color: #1f1f1f;
+  }
+}
+
+/* =============================================================================
+ * @layer components — reusable building blocks
+ * ========================================================================== */
+@layer components {
+  /**
+   * .crumbs-pill
+   * Small rounded chip used for tag links, category labels, and other
+   * compact filters. Pair with an <i> icon and a label <span>.
+   */
+  .crumbs-pill {
+    @apply inline-flex items-center gap-1.5 h-7 rounded-full bg-[#f5f6f8] px-3 text-[11px] font-semibold text-[#464646];
+  }
+
+  /**
+   * .crumbs-pill:hover
+   * Subtle hover state for pills that are anchors.
+   */
+  .crumbs-pill:hover {
+    @apply bg-gray-200;
+  }
+
+  /**
+   * .crumbs-card
+   * Wrapper for post-summary cards in the index, archive, and related-post
+   * grids. Provides the rounded white surface, border, and hover shadow.
+   */
+  .crumbs-card {
+    @apply flex h-full flex-col overflow-hidden rounded-xl border border-[#EAEAEA] bg-white transition-shadow duration-200 hover:shadow-lg;
+  }
+
+  /**
+   * .crumbs-meta-row
+   * Compact horizontal stack of post metadata (date · reading time · views).
+   * Sits below post titles inside cards and on single-post headers.
+   * Wrap content; items can be <span> with leading icons.
+   */
+  .crumbs-meta-row {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#71717B];
+  }
+
+  /**
+   * .crumbs-icon-btn
+   * Square 32×32 icon-only button. Used for share, copy-link, and other
+   * single-purpose actions in the post toolbar.
+   * Carries the .reaction-btn hover surface defined further down.
+   */
+  .crumbs-icon-btn {
+    @apply reaction-btn inline-flex items-center justify-center h-8 w-8 rounded-[10px] border border-[#EAEAEA] text-[#464646];
+  }
+
+  /**
+   * .crumbs-eyebrow
+   * All-caps, wide-tracked label rendered above section titles ("Category",
+   * "Conversation", "Related posts", etc.). Pair with an <h2> below.
+   */
+  .crumbs-eyebrow {
+    @apply text-[11px] uppercase tracking-[0.2em] text-[#9F9FA9];
+  }
+}
+
+/* =============================================================================
+ * Skip link — accessibility helper
+ * ========================================================================== */
+
+/**
+ * .crumbs-skip-link
+ * Off-screen by default. The clip-rect technique keeps it discoverable to
+ * screen readers without using `display: none` (which would also hide it
+ * from assistive tech).
+ */
+.crumbs-skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/**
+ * .crumbs-skip-link:focus
+ * Brings the link on-screen with a dark pill background once it receives
+ * keyboard focus, so the user can press Enter to skip nav.
+ */
+.crumbs-skip-link:focus {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border-radius: 0.25rem;
+  background: #171717;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+/* =============================================================================
+ * Font family helpers
+ * ========================================================================== */
+
+/**
+ * .font-geist
+ * Apply Geist (the body font) to a specific element. Rare — only used
+ * where the element would otherwise inherit a different family.
+ */
+.font-geist {
+  font-family: "Geist", sans-serif;
+}
+
+/**
+ * .font-mono
+ * Apply the monospace stack (Geist Mono). Used in code chips, the search
+ * keyboard hint, and code-window chrome.
+ */
+.font-mono {
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+
+/**
+ * .font-serif
+ * Apply the display serif (Fraunces). Used for post titles, section
+ * headings, and the blockquote treatment inside .prose.
+ */
+.font-serif {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+/* =============================================================================
+ * Sidebar scrollbar
+ * ========================================================================== */
+
+/**
+ * .sidebar-scroll
+ * Thin scrollbar, dark-on-transparent. Firefox uses scrollbar-* props;
+ * WebKit uses the ::-webkit-scrollbar pseudo-elements below.
+ */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #1f1f1f transparent;
+}
+
+/**
+ * .sidebar-scroll::-webkit-scrollbar
+ * Width of the WebKit scrollbar track. 6px keeps it slim.
+ */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+/**
+ * .sidebar-scroll::-webkit-scrollbar-track
+ * Hide the track so only the thumb appears.
+ */
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/**
+ * .sidebar-scroll::-webkit-scrollbar-thumb
+ * The visible drag-handle: dark, rounded.
+ */
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+  border-radius: 3px;
+}
+
+/**
+ * .sidebar-scroll::-webkit-scrollbar-thumb:hover
+ * Darken on hover so it's obvious the thumb is interactive.
+ */
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #000;
+}
+
+/* =============================================================================
+ * Article prose
+ * ========================================================================== */
+
+/**
+ * .prose p
+ * Body paragraph rhythm. 17px / 1.75 line-height is the comfortable end
+ * of long-form-reading research.
+ */
+.prose p {
+  margin-top: 1.1em;
+  margin-bottom: 1.1em;
+  line-height: 1.75;
+  color: #2a2a2a;
+  font-size: 17px;
+}
+
+/**
+ * .prose h2
+ * Section heading inside posts. Serif display face, generous top margin
+ * to break the flow visually.
+ */
+.prose h2:not(:where(.not-prose h2)) {
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 1.9rem;
+  margin-top: 2.4em;
+  margin-bottom: 0.6em;
+  letter-spacing: -0.02em;
+}
+
+/**
+ * .prose h3
+ * Subsection heading. Smaller and lighter than h2 but still serif.
+ */
+.prose h3 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.01em;
+}
+
+/**
+ * .prose ul
+ * Unordered list spacing inside posts.
+ */
+.prose ul {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding-left: 1.5em;
+}
+
+/**
+ * .prose ul li
+ * List items — disc bullets, matching paragraph rhythm.
+ */
+.prose ul li {
+  list-style: disc;
+  margin-bottom: 0.5em;
+  line-height: 1.7;
+  color: #2a2a2a;
+}
+
+/**
+ * .prose blockquote
+ * Pull-quote treatment. Serif italic with a thick left rule to mimic
+ * print typography.
+ */
+.prose blockquote {
+  border-left: 3px solid #1f1f1f;
+  padding-left: 1.25em;
+  margin: 1.8em 0;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: #1f1f1f;
+}
+
+/**
+ * .prose code
+ * Inline code chip. Light gray pill, monospace, slightly smaller than
+ * surrounding body text.
+ */
+.prose code {
+  background: #f4f4f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.92em;
+}
+
+/**
+ * .prose pre
+ * Code block (non-shortcode). Dark theme, generous padding, horizontal
+ * scroll for long lines. Overridden by `.prose .code-window pre` below
+ * when wrapped in the macOS-style code-window component.
+ */
+.prose pre {
+  background: #0f0f12;
+  color: #e4e4e7;
+  padding: 1.25em 1.5em;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.88em;
+  line-height: 1.6;
+}
+
+/**
+ * .prose pre code
+ * Strip the inline-code chip styling when <code> is inside a <pre>.
+ */
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  line-height: inherit;
+}
+
+/**
+ * .prose a
+ * Inline link. Subtle dotted underline that darkens on hover.
+ */
+.prose a {
+  color: #1f1f1f;
+  text-decoration: underline;
+  text-decoration-color: #d4d4d8;
+  text-underline-offset: 3px;
+}
+
+/**
+ * .prose a:hover
+ * Strengthen the underline color on hover for clearer affordance.
+ */
+.prose a:hover {
+  text-decoration-color: #1f1f1f;
+}
+
+/**
+ * .prose figure
+ * Spacing around figures (typically image + caption).
+ */
+.prose figure {
+  margin: 2em 0;
+  max-width: 100%;
+}
+
+/**
+ * .prose figcaption
+ * Caption text under figures. Small, gray, centered.
+ */
+.prose figcaption {
+  font-size: 13px;
+  color: #71717b;
+  margin-top: 0.5em;
+  text-align: center;
+}
+
+/* =============================================================================
+ * Content buttons — `.btn` family
+ * ========================================================================== */
+
+/**
+ * .btn, .prose .btn
+ * Base button shell. Inline-flex layout, fixed height, no underline.
+ * Apply a `.btn-*` variant for color and a `.btn-sm` / `.btn-lg` for size.
+ */
+.btn,
+.prose .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 36px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: "Geist", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.05s ease;
+}
+
+/**
+ * .prose .btn:hover
+ * Prose anchors normally underline on hover; suppress that for buttons.
+ */
+.prose .btn:hover {
+  text-decoration: none;
+}
+
+/**
+ * .btn:active
+ * Tiny press-down nudge for tactile feedback.
+ */
+.btn:active {
+  transform: translateY(0.5px);
+}
+
+/**
+ * .btn-sm, .prose .btn-sm
+ * Compact size — useful inline with body text.
+ */
+.btn-sm,
+.prose .btn-sm {
+  height: 28px;
+  padding: 0 0.75rem;
+  font-size: 11px;
+  border-radius: 8px;
+}
+
+/**
+ * .btn-lg, .prose .btn-lg
+ * Larger size — useful for hero CTAs.
+ */
+.btn-lg,
+.prose .btn-lg {
+  height: 44px;
+  padding: 0 1.25rem;
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+/**
+ * .btn-primary, .prose .btn-primary
+ * Primary call-to-action — dark fill, white text.
+ */
+.btn-primary,
+.prose .btn-primary {
+  background: #1f1f1f;
+  color: #fff;
+  border-color: #1f1f1f;
+}
+
+/**
+ * .btn-primary:hover
+ * Slightly lighter dark on hover.
+ */
+.btn-primary:hover,
+.prose .btn-primary:hover {
+  background: #2f2f2f;
+  border-color: #2f2f2f;
+  color: #fff;
+}
+
+/**
+ * .btn-secondary, .prose .btn-secondary
+ * Quiet bordered button — white fill, dark text.
+ */
+.btn-secondary,
+.prose .btn-secondary {
+  background: #fff;
+  color: #1f1f1f;
+  border-color: #eaeaea;
+}
+
+/**
+ * .btn-secondary:hover
+ * Soft gray surface on hover.
+ */
+.btn-secondary:hover,
+.prose .btn-secondary:hover {
+  background: #f5f6f8;
+  border-color: #d4d4d8;
+  color: #1f1f1f;
+}
+
+/**
+ * .btn-ghost, .prose .btn-ghost
+ * Borderless, no fill — best for tertiary actions in tight rows.
+ */
+.btn-ghost,
+.prose .btn-ghost {
+  background: transparent;
+  color: #464646;
+  border-color: transparent;
+}
+
+/**
+ * .btn-ghost:hover
+ * Light gray surface appears on hover to confirm interactivity.
+ */
+.btn-ghost:hover,
+.prose .btn-ghost:hover {
+  background: #f5f6f8;
+  color: #1f1f1f;
+}
+
+/**
+ * .btn-accent, .prose .btn-accent
+ * The "warm" red accent button — for high-emphasis actions.
+ */
+.btn-accent,
+.prose .btn-accent {
+  background: #ff5959;
+  color: #fff;
+  border-color: #ff5959;
+}
+
+/**
+ * .btn-accent:hover
+ * Darker accent on hover.
+ */
+.btn-accent:hover,
+.prose .btn-accent:hover {
+  background: #ff3f3f;
+  border-color: #ff3f3f;
+  color: #fff;
+}
+
+/**
+ * .btn-outline, .prose .btn-outline
+ * Dark outline, transparent fill. Inverts on hover.
+ */
+.btn-outline,
+.prose .btn-outline {
+  background: transparent;
+  color: #1f1f1f;
+  border-color: #1f1f1f;
+}
+
+/**
+ * .btn-outline:hover
+ * Fill with dark on hover so it reads as "armed".
+ */
+.btn-outline:hover,
+.prose .btn-outline:hover {
+  background: #1f1f1f;
+  color: #fff;
+}
+
+/* =============================================================================
+ * Sidebar category rows
+ * ========================================================================== */
+
+/**
+ * .sb-cat-row
+ * Single sidebar row: icon, label, count. Flexbox layout, subtle hover
+ * surface, slightly muted text color so the post titles in nearby
+ * widgets dominate the visual hierarchy.
+ */
+.sb-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  color: #5c5c5c;
+  transition: background-color 0.15s ease;
+}
+
+/**
+ * .sb-cat-row:hover
+ * Very light gray surface — softer than the body background.
+ */
+.sb-cat-row:hover {
+  background: #f9fafb;
+}
+
+/**
+ * .sb-cat-icon
+ * Fixed-width icon column so labels line up across rows regardless of
+ * which Font Awesome glyph the term uses.
+ */
+.sb-cat-icon {
+  display: inline-block;
+  width: 14px;
+  text-align: center;
+  color: inherit;
+  font-size: 11px;
+}
+
+/* =============================================================================
+ * macOS-style code window
+ * ========================================================================== */
+
+/**
+ * .code-window
+ * Outer card. Dark background, subtle border, soft shadow so it lifts
+ * off the page.
+ */
+.code-window {
+  margin: 1.75em 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f0f12;
+  border: 1px solid #1f1f24;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.35);
+}
+
+/**
+ * .code-window-header
+ * Top chrome bar — holds traffic lights, optional title, copy button.
+ */
+.code-window-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 36px;
+  padding: 0 0.875rem;
+  background: linear-gradient(180deg, #2a2a31 0%, #232328 100%);
+  border-bottom: 1px solid #000;
+}
+
+/**
+ * .code-window-header .traffic-lights
+ * Three-dot row mimicking macOS window controls. Purely decorative.
+ */
+.code-window-header .traffic-lights {
+  display: inline-flex;
+  gap: 6px;
+}
+
+/**
+ * .code-window-header .traffic-lights span
+ * Individual dot. Color comes from the .tl-red / .tl-yellow / .tl-green
+ * modifier classes below.
+ */
+.code-window-header .traffic-lights span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+}
+
+/**
+ * .tl-red
+ * Close button color.
+ */
+.code-window-header .tl-red {
+  background: #ff5f57;
+}
+
+/**
+ * .tl-yellow
+ * Minimize button color.
+ */
+.code-window-header .tl-yellow {
+  background: #febc2e;
+}
+
+/**
+ * .tl-green
+ * Maximize button color.
+ */
+.code-window-header .tl-green {
+  background: #28c840;
+}
+
+/**
+ * .code-window-header .code-window-title
+ * Centered filename label inside the title bar. Uses a fixed-width
+ * ::before spacer (below) to keep the title visually centered relative
+ * to the traffic lights.
+ */
+.code-window-header .code-window-title {
+  flex: 1;
+  text-align: center;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: #a1a1aa;
+  letter-spacing: -0.01em;
+}
+
+/**
+ * .code-window-header .code-window-title::before
+ * Invisible spacer that balances the width of the three traffic-light
+ * dots on the left, so the title sits truly in the middle.
+ */
+.code-window-header .code-window-title::before {
+  content: "";
+  display: inline-block;
+  width: 54px;
+}
+
+/**
+ * .code-window .code-copy
+ * Copy-to-clipboard button on the right of the header.
+ */
+.code-window .code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d4d4d8;
+  font-size: 11px;
+  font-family: "Geist", sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+/**
+ * .code-window .code-copy:hover
+ * Brighten the surface on hover.
+ */
+.code-window .code-copy:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/**
+ * .prose .code-window pre
+ * When a <pre> sits inside .code-window inside .prose, neutralize the
+ * .prose pre dark card styling so the code-window provides the chrome
+ * and the <pre> is just a transparent container.
+ */
+.prose .code-window pre {
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 1.1em 1.25em;
+  font-size: 0.88em;
+  line-height: 1.65;
+}
+
+/**
+ * .code-window-status
+ * Optional bottom status bar (language tag, line count, etc.).
+ */
+.code-window-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 0.875rem;
+  background: #18181c;
+  border-top: 1px solid #000;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+/**
+ * .code-window-status .status-lang
+ * Left side of the status bar — language icon + label.
+ */
+.code-window-status .status-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e4e4e7;
+}
+
+/**
+ * .code-window-status .status-lang i
+ * Tint the language icon yellow (JavaScript-style). Override via inline
+ * style or a more specific selector for non-JS languages.
+ */
+.code-window-status .status-lang i {
+  color: #f7df1e;
+}
+
+/**
+ * .code-window-status .status-meta
+ * Right side of the status bar — supplemental items separated by · dots.
+ */
+.code-window-status .status-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/**
+ * .code-window-status .status-dot
+ * Tiny green health indicator at the far right of the status bar.
+ */
+.code-window-status .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #28c840;
+}
+
+/* =============================================================================
+ * Reaction button interactions
+ * ========================================================================== */
+
+/**
+ * input.fav:checked + label svg path
+ * Fills the heart SVG red when a `<input type="checkbox" class="fav">`
+ * is checked. Used for the post-list "favorite" toggle when present.
+ */
+input.fav:checked + label svg path {
+  fill: #ff5959;
+}
+
+/**
+ * .reaction-btn:hover
+ * Soft gray surface on hover for any control with the `.reaction-btn`
+ * class — share, copy-link, like, comments jump-link.
+ */
+.reaction-btn:hover {
+  background: #f5f6f8;
+}
